@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>N1.XITER - Link na Bio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            font-family: 'Inter', sans-serif;
+            touch-action: manipulation;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            position: relative;
+            min-height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            background: #000000;
+        }
+
+        /* Grid background with blue/purple glow */
+        .grid-background {
+            position: absolute;
+            inset: 0;
+            opacity: 0.2;
+            background-image: 
+                linear-gradient(0deg, transparent 24%, rgba(139, 92, 246, 0.2) 25%, rgba(139, 92, 246, 0.2) 26%, transparent 27%, transparent 74%, rgba(139, 92, 246, 0.2) 75%, rgba(139, 92, 246, 0.2) 76%, transparent 77%, transparent),
+                linear-gradient(90deg, transparent 24%, rgba(139, 92, 246, 0.2) 25%, rgba(139, 92, 246, 0.2) 26%, transparent 27%, transparent 74%, rgba(139, 92, 246, 0.2) 75%, rgba(139, 92, 246, 0.2) 76%, transparent 77%, transparent);
+            background-size: 50px 50px;
+        }
+
+        /* Subtle blue/purple glow overlay */
+        .glow-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(59, 130, 246, 0.15), transparent, rgba(139, 92, 246, 0.15));
+            pointer-events: none;
+        }
+
+        /* Content wrapper */
+        .content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .content {
+                padding: 3rem 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .content {
+                padding: 3rem 2rem;
+            }
+        }
+
+        /* Header section */
+        .header {
+            margin-bottom: 3rem;
+            display: flex;
+            width: 100%;
+            justify-content: center;
+        }
+
+        @media (min-width: 640px) {
+            .header {
+                margin-bottom: 4rem;
+            }
+        }
+
+        .header-inner {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 1.5rem;
+            max-width: 56rem;
+        }
+
+        @media (min-width: 1024px) {
+            .header-inner {
+                gap: 3rem;
+            }
+        }
+
+        /* Logo circle */
+        .logo-circle {
+            position: relative;
+            width: 5rem;
+            height: 5rem;
+            flex-shrink: 0;
+        }
+
+        @media (min-width: 640px) {
+            .logo-circle {
+                width: 6rem;
+                height: 6rem;
+            }
+        }
+
+        .logo-glass {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            backdrop-filter: blur(20px);
+            background: rgba(59, 130, 246, 0.1);
+            box-shadow: 0 8px 32px rgba(139, 92, 246, 0.2), inset 0 1px 1px rgba(139, 92, 246, 0.4);
+        }
+
+        .logo-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* Text content */
+        .text-content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .title {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .title {
+                font-size: 1.875rem;
+            }
+        }
+
+        .subtitle {
+            font-size: 0.75rem;
+            font-weight: 500;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.5);
+            text-align: left;
+        }
+
+        @media (min-width: 640px) {
+            .subtitle {
+                font-size: 0.875rem;
+            }
+        }
+
+        .highlight {
+            color: #a855f7;
+        }
+
+        /* Links section */
+        .links-section {
+            width: 100%;
+            max-width: 28rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .links-section {
+                max-width: 32rem;
+            }
+        }
+
+        /* Glass card */
+        .glass-card, .glass-panel {
+            position: relative;
+            overflow: hidden;
+            padding: 1.25rem;
+            text-align: left;
+            border-radius: 1rem;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            background: rgba(15, 10, 30, 0.6);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(139, 92, 246, 0.2);
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-panel {
+            cursor: default;
+        }
+
+        @media (min-width: 640px) {
+            .glass-card, .glass-panel {
+                padding: 1.5rem;
+            }
+        }
+
+        .glass-card:hover {
+            transform: scale(1.05);
+            border-color: rgba(139, 92, 246, 0.8);
+            background: rgba(30, 20, 60, 0.8);
+            box-shadow: 0 12px 48px rgba(139, 92, 246, 0.25), inset 0 1px 1px rgba(139, 92, 246, 0.4);
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        /* Icon */
+        .card-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 3rem;
+            height: 3rem;
+            flex-shrink: 0;
+            overflow: hidden;
+            border-radius: 0.5rem;
+            background: linear-gradient(to bottom right, rgba(59, 130, 246, 0.3), rgba(139, 92, 246, 0.3));
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            font-size: 1.5rem;
+        }
+
+        .card-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Text content in card */
+        .card-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .card-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        @media (min-width: 640px) {
+            .card-title {
+                font-size: 1rem;
+            }
+        }
+
+        .card-subtitle {
+            margin-top: 0.25rem;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.375);
+        }
+
+        @media (min-width: 640px) {
+            .card-subtitle {
+                font-size: 0.875rem;
+            }
+        }
+
+        /* Arrow icon */
+        .card-arrow {
+            flex-shrink: 0;
+            color: rgba(139, 92, 246, 0.6);
+            transition: all 300ms;
+            display: flex;
+            align-items: center;
+        }
+
+        .glass-card:hover .card-arrow {
+            color: #a855f7;
+            transform: translateX(0.25rem);
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 2.5rem;
+            text-align: center;
+        }
+
+        @media (min-width: 640px) {
+            .footer {
+                margin-top: 3rem;
+            }
+        }
+
+        .footer-text {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.25);
+        }
+
+        @media (min-width: 640px) {
+            .footer-text {
+                font-size: 0.875rem;
+            }
+        }
+
+        /* Floating elements */
+        .floating-element {
+            pointer-events: none;
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+        }
+
+        .floating-element-1 {
+            left: 2.5rem;
+            top: 5rem;
+            width: 10rem;
+            height: 10rem;
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .floating-element-2 {
+            bottom: 5rem;
+            right: 2.5rem;
+            width: 15rem;
+            height: 15rem;
+            background: rgba(139, 92, 246, 0.1);
+        }
+
+        /* SVG arrow icon */
+        svg {
+            width: 1.125rem;
+            height: 1.125rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Grid background -->
+        <div class="grid-background"></div>
+        
+        <!-- Glow overlay -->
+        <div class="glow-overlay"></div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-inner">
+                    <!-- Logo -->
+                    <div class="logo-circle">
+                        <div class="logo-glass"></div>
+                        <img src="https://i.imgur.com/IHGBXFo.png" alt="N1.XITER Logo" class="logo-image">
+                    </div>
+
+                    <!-- Text -->
+                    <div class="text-content">
+                        <h1 class="title" style="display: flex; align-items: center;">
+                            N1.XITER
+                            <svg aria-label="Verificado" class="x1lliihq x1n2onr6" fill="rgb(0, 149, 246)" height="20" role="img" viewBox="0 0 40 40" width="20" style="margin-left: 0.35rem;">
+                                <path d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Zm7.415 11.225 2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z" fill-rule="evenodd"></path>
+                            </svg>
+                        </h1>
+                        <p class="subtitle">
+                            Pack de Sensi e Painel Xit <span class="highlight">100% Atualizados</span> e <span class="highlight">Anti-ban</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Links -->
+            <div class="links-section">
+                <!-- Card 1 -->
+                <a href="https://paylume.fans/c/checkout1-painelff" target="_blank" rel="noopener noreferrer" class="glass-card">
+                    <div class="card-content">
+                        <div class="card-icon">
+                            <img src="https://sharkbot.com.br/api/media/uploads/813ab442-ef31-432a-93ea-9fc7720d5ad6.webp" alt="PAINEL FFH4X PERMANENTE">
+                        </div>
+                        <div class="card-text">
+                            <h3 class="card-title">PAINEL FFH4X PERMANENTE</h3>
+                            <p class="card-subtitle">Android e iPhone</p>
+                        </div>
+                        <div class="card-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M7 7h10v10"></path>
+                                <path d="M7 17L17 7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card 2 -->
+                <a href="https://serverflow.dad/c/sensi-alta" target="_blank" rel="noopener noreferrer" class="glass-card">
+                    <div class="card-content">
+                        <div class="card-icon">
+                            <img src="https://sharkbot.com.br/api/media/uploads/be8baa85-6bfa-472d-bab3-a776c7791df9.png" alt="Pack de Sensi e Métodos">
+                        </div>
+                        <div class="card-text">
+                            <h3 class="card-title">Pack de Sensi e Métodos</h3>
+                            <p class="card-subtitle">Android e iPhone</p>
+                        </div>
+                        <div class="card-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M7 7h10v10"></path>
+                                <path d="M7 17L17 7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <p class="footer-text">Clique em qualquer card para acessar</p>
+            </div>
+        </div>
+
+        <!-- Floating elements -->
+        <div class="floating-element floating-element-1"></div>
+        <div class="floating-element floating-element-2"></div>
+    </div>
+</body>
+</html>
